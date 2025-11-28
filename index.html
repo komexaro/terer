@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kacper Ciszek - Trener Personalny | Budowanie Sylwetki oparte na Fizjoterapii</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+
+    <style>
+        /* ZMIENIONY CSS DLA PEŁNEJ RESPONSZYWNOŚCI I KOREKTY ZDJĘCIA */
+        :root {
+            --color-black: #0A0A0A;
+            --color-dark-blue: #003366; 
+            --color-accent: #00E4FF; 
+            --color-white: #FFFFFF;
+            --color-light-gray: #CCCCCC;
+            --font-main: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-light-gray);
+            background-color: var(--color-black);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 900;
+            color: var(--color-white);
+            line-height: 1.2;
+        }
+
+        /* PRZYCISK CTA */
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--color-black);
+            padding: 15px 35px;
+            border-radius: 50px; 
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, transform 0.2s;
+            border: 2px solid var(--color-accent);
+        }
+
+        .btn-cta:hover {
+            background-color: var(--color-dark-blue);
+            color: var(--color-accent);
+            border-color: var(--color-accent);
+            transform: translateY(-3px);
+        }
+
+        /* NAGŁÓWEK I NAWIGACJA */
+        header {
+            background-color: var(--color-black);
+            padding: 20px 0;
+            border-bottom: 2px solid var(--color-dark-blue);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--color-accent);
+        }
+        .nav-links li {
+            display: inline;
+            margin-left: 30px;
+        }
+        .nav-links li a {
+            font-weight: 500;
+            color: var(--color-light-gray);
+        }
+        .nav-links li a:hover {
+            color: var(--color-accent);
+        }
+        
+        /* SEKCJA HERO - POPRAWIONY KADR I SKALOWANIE */
+        .hero {
+            position: relative;
+            height: 90vh; 
+            display: flex;
+            align-items: center;
+            text-align: left;
+            /* Użycie image_ee337e.jpg | Ustawienie center top, aby góra (postać) była widoczna */
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('image_ee337e.jpg') no-repeat center top/cover; 
+        }
+
+        .hero h1 {
+            font-size: 4.5em; 
+            color: var(--color-accent);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.6em;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 800px;
+        }
+
+        /* SEKCJE GŁÓWNE */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 80px;
+            color: var(--color-white);
+            text-transform: uppercase;
+        }
+
+        .section-title span {
+            color: var(--color-accent);
+        }
+        
+        /* O MNIE */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.2em;
+            color: var(--color-accent);
+            margin-bottom: 25px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 5px solid var(--color-dark-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* SEKCJA METODA */
+        .method {
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+        }
+        .method .section-title {
+            color: var(--color-accent);
+        }
+
+        .method-points {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .point-card {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 10px;
+            border-bottom: 4px solid var(--color-accent);
+        }
+
+        .point-card i {
+            font-size: 3em;
+            color: var(--color-accent);
+            margin-bottom: 15px;
+        }
+        .point-card h4 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: var(--color-white);
+        }
+
+        /* OFERTA */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .offer-card {
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        .offer-card.featured {
+            background-color: var(--color-dark-blue);
+            border: 3px solid var(--color-accent);
+        }
+
+        .offer-card h3 {
+            color: var(--color-accent);
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        .offer-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+
+        .offer-card li {
+            position: relative;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            padding-left: 25px;
+            font-weight: 500;
+        }
+
+        .offer-card li::before {
+            content: '\f058'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+        }
+
+        .offer-card .btn-cta {
+            margin-top: 30px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* MEDIA QUERIES - Pełna responsywność */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none; 
+            }
+            .hero {
+                height: 70vh;
+            }
+            .hero h1 {
+                font-size: 2.8em;
+            }
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                order: -1; 
+                text-align: center;
+            }
+            .method-points {
+                grid-template-columns: 1fr;
+            }
+            .offer-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 2.5em;
+                margin-bottom: 40px;
+            }
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">KACPER CISZEK</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">O Mnie</a></li>
+                    <li><a href="#method">Metoda</a></li>
+                    <li><a href="#offer">Oferta</a></li>
+                    <li><a href="#contact" class="btn-cta">ZACZNIJ ZMIANĘ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>BUDUJEMY SYLWETKĘ MARZEŃ. MĄDRZE I BEZPIECZNIE.</h1>
+            <p>Jestem Kacper Ciszek, Trener Personalny i Student Fizjoterapii. Moje plany treningowe łączą ekstremalną efektywność z wiedzą akademicką, gwarantując trwałe rezultaty bez kontuzji.</p>
+            <a href="#offer" class="btn-cta">CHCĘ ZOBACZYĆ OFERTĘ</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">O Mnie | Wiedza i <span>Doświadczenie</span></h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Pasja do Sylwetki, Umiejętności Fizjoterapeuty.</h3>
+                    <p>Nazywam się Kacper Ciszek. Moja droga do sportu zaczęła się od pasji do budowania sylwetki, ale szybko zdałem sobie sprawę, że sama ciężka praca to za mało. Dlatego też rozpocząłem studia fizjoterapii, aby zrozumieć mechanikę ciała na poziomie naukowym.</p>
+                    <p>To połączenie jest Twoją przewagą. Nie tylko mówię Ci, co robić, ale przede wszystkim jak to robić – z idealną techniką, w prewencji urazów i z uwzględnieniem Twoich indywidualnych ograniczeń ruchowych.</p>
+                    <p>Współpraca ze mną to inwestycja w efektywność i długoterminowe zdrowie. Nie daję gotowców, edukuję Cię, jak trenować i jeść, abyś po zakończeniu współpracy potrafił sam zarządzać swoją formą.</p>
+                </div>
+                <div class="about-image">
+                    <img src="image_ee3366.jpg" alt="Kacper Ciszek - Trener, forma kulturystyczna"> 
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="method" class="method">
+        <div class="container">
+            <h2 class="section-title">Moja Metoda | <span>Fizjoterapia w Treningu</span></h2>
+            <div class="method-points">
+                <div class="point-card">
+                    <i class="fas fa-bone"></i>
+                    <h4>Bezpieczeństwo Ruchu</h4>
+                    <p>Analiza wzorców ruchowych i korekta techniki, minimalizująca ryzyko kontuzji – trenujesz maksymalnie, bez bólu.</p>
+                </div>
+                <div class="point-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Makro i Raporty</h4>
+                    <p>Precyzyjne zarządzanie makroskładnikami i systematyczne raporty, które gwarantują stały progres i kontrolę wyników.</p>
+                </div>
+                <div class="point-card">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <h4>Indywidualizacja Planu</h4>
+                    <p>Plan treningowy i dietetyczny skrojony idealnie pod Twój cel, doświadczenie, sprzęt i stan zdrowia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="offer" class="offer">
+        <div class="container">
+            <h2 class="section-title">Wybierz Swój Pakiet <span>Prowadzenia Online</span></h2>
+            <div class="offer-grid">
+
+                <div class="offer-card">
+                    <h3>PEŁNE PROWADZENIE VIP</h3>
+                    <p>Kompleksowe wsparcie dla najbardziej ambitnych. Prowadzenie od A do Z z priorytetowym wsparciem i kontrolą.</p>
+                    <ul>
+                        <li>Indywidualny Plan Treningowy (z uwzględnieniem fizjoterapii)</li>
+                        <li>Pełne Rozpisanie Makro i Kalorii oraz Elastyczny Plan Dietetyczny</li>
+                        <li>Raporty i Check-in'y co 7 dni (z wideo-analizą techniki)</li>
+                        <li>Stały kontakt (DM / Messenger)</li>
+                        <li>Wsparcie w suplementacji i regeneracji</li>
+                        <li>Możliwość wspólnego treningu (dodatkowo płatne)</li>
+                    </ul>
+                    <a href="#contact" class="btn-cta">CHCĘ TEN PAKIET</a>
+                </div>
+
+                <div class="offer-card featured">
+                    <h3>PAKIET STARTOWY (30 DNI)</h3>
+                    <p>Idealny, aby poznać moją metodę i rozpocząć swoją pierwszą, profesjonalną transformację.</p>
+                    <ul>
+                        <li>Indywidualny Plan Treningowy na 30 dni</li>
+                        <li>Ustalenie Makro i Zasad Żywieniowych</li>
+                        <li>Raporty i Check-in'y co 14 dni</li>
+                        <li>Podstawowy kontakt w razie pytań</li>
+                        <li>Wskazówki dot. mobilności i rozgrzewki</li>
+                        <li>Dostęp do arkuszy progresji</li>
+                    </ul>
+                    <a href="#contact" class="btn-cta">NAPISZ W SPRAWIE STARTU</a>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Gotów na <span>Transformację</span>?</h2>
+            <p style="font-size: 1.5em; margin-bottom: 40px; color: var(--color-white);">Przejdź od chęci do działania. Napisz do mnie i opowiedz o swoim celu.</p>
+            <a href="https://www.instagram.com/kacper_ciszek" target="_blank" class="btn-cta" style="font-size: 1.2em; padding: 18px 40px;">
+                <i class="fab fa-instagram"></i> WYŚLIJ BEZPOŚREDNIĄ WIADOMOŚĆ (DM)
+            </a>
+            <p style="margin-top: 25px; font-size: 1.1em; color: var(--color-accent);">Mój Instagram: @KACPER_CISZEK</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/kacper_ciszek" target="_blank" title="Instagram">
+                    <i class="fab fa-instagram"></i> 
+                </a>
+            </div>
+            <div class="contact-info">
+                <p>&copy; 2025 Kacper Ciszek Trener. Wszelkie prawa zastrzeżone.</p>
+                <p>Oparte na wiedzy z fizjoterapii.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
